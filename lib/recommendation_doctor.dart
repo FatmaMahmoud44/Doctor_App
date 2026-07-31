@@ -51,6 +51,8 @@ class _RecommendationDoctorState extends State<RecommendationDoctor> {
     "3",
     "2"
   ];
+  int selectedSpeciality = 0;
+  int selectedRating = 0;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -106,153 +108,175 @@ class _RecommendationDoctorState extends State<RecommendationDoctor> {
                     ),
                   ),
           SizedBox(width: 15,),
-                  
-          GestureDetector(onTap:(){
-            showModalBottomSheet(
-              backgroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(24)
-                ),
-              ),
-                context: context,
-                builder: (context){
-                return Container(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
 
-                        SizedBox(height: 35,),
-                        Row(mainAxisAlignment: MainAxisAlignment.center,
-                          children: [Center(
-                          child: Text("Sort By",
-                            style:TextStyle(fontSize: 18,fontWeight: FontWeight.w600,color: Colors.black) ,),
-                        )],),
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Divider(thickness: 1,color: Colors.black12,),
+                  GestureDetector(onTap:(){
+                    showModalBottomSheet(
+                        isScrollControlled: true,
+
+                        backgroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(24)
+                          ),
                         ),
-                        SizedBox(height: 25,),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Text("Speciality",
-                              style:TextStyle(fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.black)),
-                        ),
-                        SizedBox(height: 24,),
-                        SizedBox(height: 60,
-                              child: Expanded(
-                                child: ListView.builder(
-                                  scrollDirection: Axis.horizontal,
-                                    itemCount: speciality.length,
-                                    itemBuilder:(context,int index){
-                                      return Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 16,
-                                          vertical: 10,
+                        context: context,
+                        builder: (context){
+                          return StatefulBuilder(
+                              builder: (context,setModalState){
+                                return SizedBox(
+                                  height: MediaQuery.of(context).size.height*0.65,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(16),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+
+                                        SizedBox(height: 35,),
+                                        Row(mainAxisAlignment: MainAxisAlignment.center,
+                                          children: [Center(
+                                            child: Text("Sort By",
+                                              style:TextStyle(fontSize: 18,fontWeight: FontWeight.w600,color: Colors.black) ,),
+                                          )],),
+                                        Padding(
+                                          padding: const EdgeInsets.all(16),
+                                          child: Divider(thickness: 1,color: Colors.black12,),
                                         ),
-                                        child: Container(
-                                          height: 51,
-                                          decoration:BoxDecoration(
-                                            color: Colors.blue,
-                                            borderRadius: BorderRadius.circular(20)
-                                          ) ,
-                                          child:  Padding(
-                                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                                            child: Center(
-                                              child: Text(speciality[index],
-                                                style: TextStyle(
-                                                  color: Colors.white,
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.w400
-                                                ),),
+                                        SizedBox(height: 25,),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                                          child: Text("Speciality",
+                                              style:TextStyle(fontSize: 16,
+                                                  fontWeight: FontWeight.w500,
+                                                  color: Colors.black)),
+                                        ),
+                                        SizedBox(height: 24,),
+                                        SizedBox(height: 60,
+                                          child: ListView.builder(
+                                              scrollDirection: Axis.horizontal,
+                                              itemCount: speciality.length,
+                                              itemBuilder:(context,int index){
+                                                return Padding(
+                                                  padding: const EdgeInsets.symmetric(
+                                                    horizontal: 16,
+                                                    vertical: 10,
+                                                  ),
+                                                  child: GestureDetector(
+                                                    onTap: (){
+                                                      setModalState(() {
+                                                        selectedSpeciality = index;
+                                                      });
+                                                    },
+                                                    child: Container(
+                                                      height: 51,
+                                                      decoration:BoxDecoration(
+                                                          color:selectedSpeciality == index ? Colors.blue : Color.fromRGBO(242, 244, 247, 1),
+                                                          borderRadius: BorderRadius.circular(20)
+                                                      ) ,
+                                                      child:  Padding(
+                                                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                                                        child: Center(
+                                                          child: Text(speciality[index],
+                                                            style: TextStyle(
+                                                                color: selectedSpeciality == index ? Colors.white : Colors.grey,
+                                                                fontSize: 14,
+                                                                fontWeight: FontWeight.w400
+                                                            ),),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                );
+                                              } ),
+                                        ),
+                                        SizedBox(height: 25,),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                                          child: Text("Rating",
+                                              style:TextStyle(fontSize: 16,
+                                                  fontWeight: FontWeight.w500,
+                                                  color: Colors.black)),
+                                        ),
+                                        SizedBox(height: 24,),
+                                        SizedBox(height: 60,
+                                          child: ListView.builder(
+
+                                              scrollDirection: Axis.horizontal,
+                                              itemCount:rating.length,
+                                              itemBuilder:(context,int index){
+
+                                                return Padding(
+                                                  padding: const EdgeInsets.symmetric(
+                                                    horizontal: 16,
+                                                    vertical: 10,
+                                                  ),
+                                                  child: GestureDetector(
+                                                    onTap: (){
+                                                      setModalState(() {
+                                                        selectedRating = index;
+                                                      });
+                                                    },
+                                                    child: Container(
+                                                      height: 51,
+                                                      decoration:BoxDecoration(
+                                                          color: selectedRating == index? Colors.blue : Color.fromRGBO(242, 244, 247, 1),
+                                                          borderRadius: BorderRadius.circular(20)
+                                                      ) ,
+                                                      child:  Padding(
+                                                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                                                        child: Row(
+                                                          children: [
+                                                            Icon(
+                                                              Icons.star,
+                                                              color: selectedRating == index? Colors.white : Colors.grey,),
+                                                            SizedBox(width: 2,),
+                                                            Center(
+                                                              child: Text(rating[index],
+                                                                style: TextStyle(
+                                                                    color: selectedRating == index? Colors.white : Colors.grey,
+                                                                    fontSize: 14,
+                                                                    fontWeight: FontWeight.w400
+                                                                ),),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                );
+                                              } ),
+                                        ),
+                                        Spacer(),
+                                        Center(
+                                          child: GestureDetector(
+                                            onTap: (){
+                                              Navigator.pop(context);
+                                            },
+                                            child: Container(
+                                              height: 52,
+                                              width: 311,
+                                              decoration: BoxDecoration(
+                                                  color: Color.fromRGBO(36, 124, 255, 1),
+                                                  borderRadius: BorderRadius.circular(15)
+                                              ),
+                                              child: Center(
+                                                child: Text("Done",
+                                                  style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.w600),),
+                                              ),
+
                                             ),
                                           ),
                                         ),
-                                      );
-                                    } ),
-                              ),
-                            ),
-                        SizedBox(height: 25,),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Text("Rating",
-                              style:TextStyle(fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.black)),
-                        ),
-                        SizedBox(height: 24,),
-                        SizedBox(height: 60,
-                          child: Expanded(
-                            child: ListView.builder(
-                                scrollDirection: Axis.horizontal,
-                                itemCount:rating.length,
-                                itemBuilder:(context,int index){
-                                  return Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 16,
-                                      vertical: 10,
+                                      ],
                                     ),
-                                    child: Container(
-                                      height: 51,
-                                      decoration:BoxDecoration(
-                                          color: Colors.blue,
-                                          borderRadius: BorderRadius.circular(20)
-                                      ) ,
-                                      child:  Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                                        child: Row(
-                                          children: [
-                                            Icon(Icons.star,color: Colors.white,),
-                                            SizedBox(width: 2,),
-                                            Center(
-                                              child: Text(rating[index],
-                                                style: TextStyle(
-                                                    color: Colors.white,
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w400
-                                                ),),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                } ),
-                          ),
-                        ),
-                        Spacer(),
-                        Center(
-                          child: GestureDetector(
-                            onTap: (){
-                              Navigator.pop(context);
-                            },
-                            child: Container(
-                              height: 52,
-                              width: 311,
-                              decoration: BoxDecoration(
-                                  color: Color.fromRGBO(36, 124, 255, 1),
-                                  borderRadius: BorderRadius.circular(15)
-                              ),
-                              child: Center(
-                                child: Text("Done",
-                                  style: TextStyle(color: Colors.white,fontSize: 16,fontWeight: FontWeight.w600),),
-                              ),
+                                  ),
+                                );
+                              }
+                          );
 
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-
-                });
-          } ,
-              child: Image.asset("assets/sort.png"))
+                        }
+                    );
+                  } ,
+                      child: Image.asset("assets/sort.png"))
                 ],
               ),
               SizedBox(height:25,),

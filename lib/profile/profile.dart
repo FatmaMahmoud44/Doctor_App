@@ -10,9 +10,15 @@ import 'package:lottie/lottie.dart';
 
 import '../My_Appoiment/my_appoiment.dart';
 import '../Search/search.dart';
+import '../homepage.dart';
 import '../inbox/inbox.dart';
+import '../logic/HomePage/bloc.dart';
+import '../logic/HomePage/events.dart';
 import '../logic/My_Appoinment/bloc.dart';
+import '../logic/doctors/bloc.dart';
+import '../logic/doctors/events.dart';
 import '../logic/user_profile/bloc.dart';
+import '../logic/user_profile/events.dart';
 import '../logic/user_profile/states.dart';
 
 class Profile extends StatefulWidget {
@@ -250,6 +256,15 @@ class _ProfileState extends State<Profile> {
                     setState(() {
                       currentIndex=0;
                     });
+                    Navigator.push(context, MaterialPageRoute(builder: (_)=> MultiBlocProvider(
+  providers: [
+    BlocProvider(
+                      create: (context) => HomePageBloc(Dio())..add(ShowDataEvent()),
+),
+    BlocProvider(create: (_)=>UserProfileBloc(Dio())..add(GetUserProfileEvent())),
+  ],
+  child: Homepage(),
+)));
                   },child: Image.asset("assets/home.png", width: 24,)),
                   GestureDetector(onTap: (){
                     setState(() {
@@ -278,7 +293,14 @@ class _ProfileState extends State<Profile> {
                   right: 0,
                   child: Center(child: GestureDetector(
                       onTap: (){
-                        Navigator.push(context, MaterialPageRoute(builder: (_)=>Search()));
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => BlocProvider(
+                                create: (context) => DoctorsBloc(Dio())..add(RecommendationsEvent()),
+                                child: Search(),
+                              )),
+                        );
                       },
                       child: Container(height: 72,width: 72,decoration: BoxDecoration(borderRadius: BorderRadius.circular(30),color: Colors.blue,),child: Image.asset("assets/search-normal.png", width: 24))))),
             ]

@@ -4,9 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../My_Appoiment/my_appoiment.dart';
+import '../homepage.dart';
 import '../inbox/inbox.dart';
+import '../logic/HomePage/bloc.dart';
+import '../logic/HomePage/events.dart';
 import '../logic/My_Appoinment/bloc.dart';
 import '../logic/My_Appoinment/events.dart';
+import '../logic/user_profile/bloc.dart';
+import '../logic/user_profile/events.dart';
+import '../profile/profile.dart';
 
 class Search extends StatefulWidget {
   const Search({super.key});
@@ -418,6 +424,15 @@ class _SearchState extends State<Search> {
                     setState(() {
                       currentIndex=0;
                     });
+                    Navigator.push(context, MaterialPageRoute(builder: (_)=> MultiBlocProvider(
+  providers: [
+    BlocProvider(
+                      create: (context) => HomePageBloc(Dio())..add(ShowDataEvent()),
+),
+    BlocProvider(create: (_)=>UserProfileBloc(Dio())..add(GetUserProfileEvent())),
+  ],
+  child: Homepage(),
+)));
                   },child: Image.asset("assets/home.png", width: 24,)),
                   GestureDetector(onTap: (){
                     setState(() {
@@ -436,7 +451,10 @@ class _SearchState extends State<Search> {
                     });
                   },child: Image.asset(currentIndex==2? "assets/calendar-active.png":"assets/calendar-2.png", width: 24,)),
                   GestureDetector(onTap: (){
-
+                    Navigator.push(context, MaterialPageRoute(builder: (_)=> BlocProvider(
+                      create: (context) => UserProfileBloc(Dio())..add(GetUserProfileEvent()),
+                      child: Profile(),
+                    )));
                   },child: Image.asset("assets/Group 637.png", width: 24)),
                 ],
               ),
@@ -447,7 +465,7 @@ class _SearchState extends State<Search> {
                   right: 0,
                   child: Center(child: GestureDetector(
                       onTap: (){
-                        Navigator.push(context, MaterialPageRoute(builder: (_)=>Search()));
+                        //Navigator.push(context, MaterialPageRoute(builder: (_)=>Search()));
                       },
                       child: Container(height: 72,width: 72,decoration: BoxDecoration(borderRadius: BorderRadius.circular(30),color: Colors.blue,),child: Image.asset("assets/search-normal.png", width: 24))))),
             ]

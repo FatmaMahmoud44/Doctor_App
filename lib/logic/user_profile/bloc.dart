@@ -11,7 +11,7 @@ class UserProfileBloc extends Bloc<UserProfileEvents,UserProfileStates>{
       print("EVENT CALLED");
       emit(UserProfileLoadingState());
       try{
-        final token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL3ZjYXJlLmludGVncmF0aW9uMjUuY29tL2FwaS9hdXRoL2xvZ2luIiwiaWF0IjoxNzgyMjcxNjU3LCJleHAiOjE3ODIzNTgwNTcsIm5iZiI6MTc4MjI3MTY1NywianRpIjoidW1IbE9UcFJNNEpSQmk2bCIsInN1YiI6IjcxODYiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.6sWW-aAyNUbcFCLZI_DsTrC3lhReQi6Ado-lvIf2tew";
+        final token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL3ZjYXJlLmludGVncmF0aW9uMjUuY29tL2FwaS9hdXRoL2xvZ2luIiwiaWF0IjoxNzgzNjg0NTY5LCJleHAiOjE3ODM3NzA5NjksIm5iZiI6MTc4MzY4NDU2OSwianRpIjoiM0lUQ2ZMTTVhOEVjUkpISCIsInN1YiI6IjcxODYiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.mdM2SgYVZ0FKMiVNfrorEs2Ktwpb6OKwdgHDx7wceBM";
 
         final response = await dio.get("https://vcare.integration25.com/api/user/profile",
           options: Options(

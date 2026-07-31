@@ -6,8 +6,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../Search/search.dart';
+import '../homepage.dart';
+import '../logic/HomePage/bloc.dart';
+import '../logic/HomePage/events.dart';
 import '../logic/My_Appoinment/bloc.dart';
 import '../logic/My_Appoinment/events.dart';
+import '../logic/doctors/bloc.dart';
+import '../logic/doctors/events.dart';
+import '../logic/user_profile/bloc.dart';
+import '../logic/user_profile/events.dart';
+import '../profile/profile.dart';
 
 class Inbox extends StatefulWidget {
   const Inbox({super.key});
@@ -380,12 +388,21 @@ class _InboxState extends State<Inbox> {
                     setState(() {
                       currentIndex=0;
                     });
+                    Navigator.push(context, MaterialPageRoute(builder: (_)=> MultiBlocProvider(
+  providers: [
+    BlocProvider(
+                      create: (context) => HomePageBloc(Dio())..add(ShowDataEvent()),
+),
+    BlocProvider(create: (_)=>UserProfileBloc(Dio())..add(GetUserProfileEvent())),
+  ],
+  child: Homepage(),
+)));
                   },child: Image.asset("assets/home.png", width: 24,)),
                   GestureDetector(onTap: (){
                     setState(() {
                       currentIndex=1;
                     });
-                    Navigator.push(context, MaterialPageRoute(builder: (_)=>Inbox()));
+                   // Navigator.push(context, MaterialPageRoute(builder: (_)=>Inbox()));
                   },child: Image.asset("assets/message-active.png", width: 24,)),
                   SizedBox(width: 72,),
                   GestureDetector(onTap: (){
@@ -398,7 +415,10 @@ class _InboxState extends State<Inbox> {
                     });
                   },child: Image.asset(currentIndex==2? "assets/calendar-active.png":"assets/calendar-2.png", width: 24,)),
                   GestureDetector(onTap: (){
-
+                    Navigator.push(context, MaterialPageRoute(builder: (_)=> BlocProvider(
+                      create: (context) => UserProfileBloc(Dio())..add(GetUserProfileEvent()),
+                      child: Profile(),
+                    )));
                   },child: Image.asset("assets/Group 637.png", width: 24)),
                 ],
               ),
@@ -409,7 +429,14 @@ class _InboxState extends State<Inbox> {
                   right: 0,
                   child: Center(child: GestureDetector(
                     onTap: (){
-                      Navigator.push(context, MaterialPageRoute(builder: (_)=>Search()));
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => BlocProvider(
+                              create: (context) => DoctorsBloc(Dio())..add(RecommendationsEvent()),
+                              child: Search(),
+                            )),
+                      );
                     },
                       child: Container(height: 72,width: 72,decoration: BoxDecoration(borderRadius: BorderRadius.circular(30),color: Colors.blue,),child: Image.asset("assets/search-normal.png", width: 24))))),
             ]

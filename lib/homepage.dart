@@ -425,7 +425,15 @@ class _HomepageState extends State<Homepage> {
                     right: 0,
                     child: Center(child: GestureDetector(
                         onTap: (){
-                          Navigator.push(context, MaterialPageRoute(builder: (_)=>Search()));
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (_) => BlocProvider(
+                                  create: (context) => DoctorsBloc(Dio())..add(RecommendationsEvent()),
+                                  child: Search(),
+                                )),
+                          );
+
                         },
                         child: Container(height: 72,width: 72,decoration: BoxDecoration(borderRadius: BorderRadius.circular(30),color: Colors.blue,),child: Image.asset("assets/search-normal.png", width: 24))))),
               ]
